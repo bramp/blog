@@ -19,7 +19,7 @@ In the run up to the [third Avengers movie](https://www.imdb.com/title/tt4154756
 
 **Marvel Cinematic Universe - Iron Man (2008) though Avengers: Infinity War (2018)**
 <div class="text-center">
-<a href="https://projects.bramp.net/mcu/film.html">
+<a href="https://bramp.net/mcu/film.html">
   <img src="film.png" width=770 height=344 alt="Marvel Cinematic Universe - Character Timeline"></img>
   <p>click to open an interactive version</p>
 </a>
@@ -29,7 +29,7 @@ In the run up to the [third Avengers movie](https://www.imdb.com/title/tt4154756
 
 **Marvel Cinematic Universe - Netflix Shows**
 <div class="text-center">
-<a href="https://projects.bramp.net/mcu/netflix.html">
+<a href="https://bramp.net/mcu/netflix.html">
   <img src="netflix.png" width=770 height=411 alt="Marvel Netflix Shows - Character Timeline"></img>
   <p>click to open an interactive version</p>
 </a>
