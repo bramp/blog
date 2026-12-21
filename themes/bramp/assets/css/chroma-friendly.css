@@ -1,6 +1,3 @@
-Warning: System 'hugo' version does not match REQUIRED_VERSION (0.160.1)
-Current version info: hugo v0.161.1+extended+withdeploy darwin/arm64 BuildDate=2026-04-29T13:56:01Z VendorInfo=Homebrew
-Attempting to run with available 'hugo' anyway...
 /* Generated using: hugo gen chromastyles --style=friendly */
 
 /* Background */ .bg { background-color:#f0f0f0; }
@@ -60,6 +57,7 @@ Attempting to run with available 'hugo' anyway...
 /* LiteralNumberOct */ .chroma .mo { color:#40a070 }
 /* Operator */ .chroma .o { color:#666 }
 /* OperatorWord */ .chroma .ow { color:#007020;font-weight:bold }
+/* OperatorReserved */ .chroma .or { color:#666 }
 /* Comment */ .chroma .c { color:#60a0b0;font-style:italic }
 /* CommentHashbang */ .chroma .ch { color:#60a0b0;font-style:italic }
 /* CommentMultiline */ .chroma .cm { color:#60a0b0;font-style:italic }

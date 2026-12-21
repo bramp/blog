@@ -4,7 +4,6 @@ author: bramp
 layout: page
 date: 2013-02-16
 aliases:
-  - /opensource
   - /open-source
   - /opensource-project
 ---

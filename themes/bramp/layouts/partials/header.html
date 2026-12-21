@@ -7,7 +7,7 @@
 
 {{ if .IsPage }}
   {{ $.Scratch.Set "description" .Summary }}
-{{ else if .IsNode }}
+{{ else if not .IsPage }}
   {{ if .Data.Plural }}
     {{ $.Scratch.Set "description" "Index of pages tagged " }}
     {{ $.Scratch.Add "description" $.Title }}
@@ -65,14 +65,10 @@
      and https://github.com/spf13/cast/issues/13 -->
 {{ partial "head_css.html" . }}
 
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/font-hack/2.010/css/hack.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hack-font@3.3.0/build/web/hack.css">
 
   {{ partial "googleanalytics.html" . }}
 
-  <!-- HTML5 shim, for IE6-8 support of HTML5 elements -->
-  <!--[if lt IE 9]>
-    <script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
-  <![endif]-->
 {{ with .Site.Params.twitter }}
   <!--Test here https://cards-dev.twitter.com/validator -->
   {{ with $.Params.images }}
@@ -121,7 +117,7 @@
   <nav class="navbar navbar-default">
     <div class="container">
       <div class="navbar-header">
-        <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+        <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse" aria-expanded="false">
           <span class="sr-only">Toggle navigation</span>
           <span class="icon-bar"></span>
           <span class="icon-bar"></span>
@@ -171,4 +167,3 @@
 
   <div class="container main">
   <main>
-
