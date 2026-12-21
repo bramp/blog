@@ -1,5 +1,5 @@
 {{- $scripts := slice -}}
-{{- $jsFiles := slice "js/jquery-1.10.2.min.js" "js/bootstrap.min.js" "js/svgxuse.min.js" -}}
+{{- $jsFiles := slice "js/nav.js" "js/sortable.min.js" -}}
 {{- range $jsFiles -}}
   {{- $res := resources.Get . -}}
   {{- if $res -}}
@@ -9,13 +9,9 @@
 
 {{- if hugo.IsServer -}}
   {{- range $scripts -}}
-    <script src="{{ .RelPermalink }}"></script>
+    <script src="{{ .RelPermalink }}" defer></script>
   {{- end -}}
 {{- else -}}
   {{- $bundle := $scripts | resources.Concat "js/all.js" | resources.Minify | resources.Fingerprint -}}
-  <script src="{{ $bundle.RelPermalink }}" integrity="{{ $bundle.Data.Integrity }}" crossorigin="anonymous"></script>
-{{- end -}}
-
-{{- with resources.Get "js/sortable.min.js" -}}
-<script src="{{ .RelPermalink }}"></script>
+  <script src="{{ $bundle.RelPermalink }}" integrity="{{ $bundle.Data.Integrity }}" crossorigin="anonymous" defer></script>
 {{- end -}}
