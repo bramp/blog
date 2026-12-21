@@ -1,0 +1,14 @@
+public/
+external/
+resources/
+content/
+static/
+themes/bramp/assets/
+themes/bramp/static/
+themes/bramp/layouts/
+search/
+future/
+node_modules/
+playwright-report/
+test-results/
+package-lock.json
