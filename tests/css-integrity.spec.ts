@@ -5,7 +5,7 @@ test.describe('CSS and Visual Integrity', () => {
   test.beforeEach(async ({ page }) => {
     // Fail test if any local asset fails to load
     page.on('requestfailed', request => {
-      if (request.url().includes('localhost')) {
+      if (request.url().startsWith('http://localhost')) {
         throw new Error(`Request failed: ${request.url()}`);
       }
     });
