@@ -14,11 +14,10 @@ params:
     name: "Andrew Brampton"
   Description: "Andrew Brampton's Tech blog"
   github: "bramp"
-  twitter: "TheBramp"
+  x: "TheBramp"
   linkedin: "bramp"
   facebook: "bramp"
   GoogleSiteVerification: "RXqIC-7spNUYReoHFlubz8Fbqsg1fC1pE6FSgSnCNjQ"
-  FeedBurner: "brampnet"
 
 permalinks:
   post: /post/:year/:month/:day/:slug/

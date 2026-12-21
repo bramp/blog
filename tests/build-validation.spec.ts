@@ -107,6 +107,54 @@ test.describe("Static Site Build Validation", () => {
     }
   });
 
+  test("RSS feeds should be valid XML and contain recent posts", async ({
+    page,
+  }) => {
+    await page.goto("/");
+
+    const rssButton = page.locator("a", { hasText: "Subscribe via RSS" });
+    await expect(rssButton).toHaveAttribute("href", "/index.xml");
+    await expect(page.locator(".btn-twitter")).toHaveCount(0);
+
+    for (const feedPath of ["/index.xml", "/post/index.xml"]) {
+      const response = await page.request.get(feedPath);
+      expect(response.ok()).toBeTruthy();
+
+      const xml = await response.text();
+      const parsed = await page.evaluate((xmlText) => {
+        const doc = new DOMParser().parseFromString(xmlText, "application/xml");
+        const error = doc.querySelector("parsererror");
+        const titles = Array.from(doc.querySelectorAll("item > title")).map(
+          (el) => el.textContent ?? "",
+        );
+        const atomHref =
+          doc
+            .getElementsByTagNameNS("http://www.w3.org/2005/Atom", "link")[0]
+            ?.getAttribute("href") ?? "";
+        return {
+          hasError: error !== null,
+          errorText: error?.textContent ?? "",
+          titles,
+          atomHref,
+        };
+      }, xml);
+
+      expect(parsed.hasError, parsed.errorText).toBe(false);
+      expect(parsed.atomHref).toBe(`https://blog.bramp.net${feedPath}`);
+      expect(parsed.titles).toContain("3D Printing a Lightsaber");
+      expect(parsed.titles).not.toContain("Publications");
+    }
+  });
+
+  test("SMS character count post should have valid https:// link", async ({
+    page,
+  }) => {
+    await page.goto("/post/2013/08/25/sms-character-count/");
+    await expect(
+      page.locator('a[href="https://blog.bramp.net/sms/"]'),
+    ).toBeVisible();
+  });
+
   // Track failed requests for LOCAL assets only
   test.beforeEach(async ({ page }) => {
     const isLocal = (url: string) =>

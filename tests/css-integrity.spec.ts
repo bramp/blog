@@ -63,14 +63,18 @@ test.describe("CSS and Visual Integrity", () => {
   }) => {
     await page.goto("/post/2010/08/31/persec-python-script/");
 
-    const twitterBtn = page.locator(".btn-twitter");
-    await expect(twitterBtn).toBeVisible();
+    const rssBtn = page.locator(".btn-soundcloud");
+    await expect(rssBtn).toBeVisible();
+    await expect(rssBtn).toHaveAttribute("href", "/index.xml");
 
-    // Verify background color (Twitter blue: rgb(85, 172, 238))
-    const bgColor = await twitterBtn.evaluate(
+    // Verify background color (RSS/SoundCloud orange: rgb(255, 85, 0))
+    const bgColor = await rssBtn.evaluate(
       (el) => window.getComputedStyle(el).backgroundColor,
     );
-    expect(bgColor).toBe("rgb(85, 172, 238)");
+    expect(bgColor).toBe("rgb(255, 85, 0)");
+
+    // "Follow on Twitter" button should be removed
+    await expect(page.locator(".btn-twitter")).toHaveCount(0);
   });
 
   test("Custom Blog Styles (bramp.css) should be applied", async ({ page }) => {
@@ -105,11 +109,19 @@ test.describe("CSS and Visual Integrity", () => {
     );
 
     expect(hrefs).toContain("https://github.com/bramp");
-    expect(hrefs).toContain("https://twitter.com/TheBramp");
+    expect(hrefs).toContain("https://x.com/TheBramp");
     expect(hrefs).toContain("https://www.linkedin.com/in/bramp");
-    expect(hrefs).toContain("https://feeds.feedburner.com/brampnet");
+    expect(hrefs).toContain("/index.xml");
+    expect(hrefs.some((href) => href?.includes("twitter.com"))).toBe(false);
+    expect(hrefs.some((href) => href?.includes("feedburner.com"))).toBe(false);
 
     const iconCount = await page.locator("#social-wrapper svg.icon").count();
     expect(iconCount).toBe(hrefs.length);
+
+    const iconHrefs = await page
+      .locator("#social-wrapper svg.icon use")
+      .evaluateAll((els) => els.map((el) => el.getAttribute("xlink:href")));
+    expect(iconHrefs).toContain("/images/icons.svg#icon-x-square");
+    expect(iconHrefs).toContain("/images/icons.svg#icon-rss-square");
   });
 });

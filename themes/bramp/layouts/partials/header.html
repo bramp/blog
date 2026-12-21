@@ -69,7 +69,7 @@
 
   {{ partial "googleanalytics.html" . }}
 
-{{ with .Site.Params.twitter }}
+{{ with .Site.Params.x }}
   <!--Test here https://cards-dev.twitter.com/validator -->
   {{ with $.Params.images }}
     <!-- Twitter summary card with large image must be at least 280x150px -->
@@ -134,8 +134,8 @@
             <a href="/about-me/" itemprop="name">{{ .Site.Params.author.name }}</a>
 
             <div id="social-wrapper">
-            {{ with .Site.Params.twitter }}
-              <a href="https://twitter.com/{{ . }}" aria-label="Twitter"><svg class="icon icon-twitter-square"><use xlink:href="/images/icons.svg#icon-twitter-square"></use></svg></a>
+            {{ with .Site.Params.x }}
+              <a href="https://x.com/{{ . }}" aria-label="X"><svg class="icon icon-x-square"><use xlink:href="/images/icons.svg#icon-x-square"></use></svg></a>
             {{end}}
             {{ with .Site.Params.linkedin }}
               <a href="https://www.linkedin.com/in/{{ . }}" aria-label="LinkedIn"><svg class="icon icon-linkedin-square"><use xlink:href="/images/icons.svg#icon-linkedin-square"></use></svg></a>
@@ -146,9 +146,7 @@
             {{ with .Site.Params.github }}
               <a href="https://github.com/{{ . }}" aria-label="GitHub"><svg class="icon icon-github-square"><use xlink:href="/images/icons.svg#icon-github-square"></use></svg></a>
             {{end}}
-            {{ with .Site.Params.FeedBurner }}
-              <a href="https://feeds.feedburner.com/{{ . }}" aria-label="RSS feed"><svg class="icon icon-github-square"><use xlink:href="/images/icons.svg#icon-rss-square"></use></svg></a>
-            {{end}}
+            <a href="/index.xml" aria-label="RSS feed"><svg class="icon icon-rss-square"><use xlink:href="/images/icons.svg#icon-rss-square"></use></svg></a>
            </div>
           </div>
         </div>

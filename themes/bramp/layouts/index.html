@@ -5,16 +5,9 @@
 		<p>Below are some recent ramblings, above you can find my android apps, open source work and academic publications.</p>
 		<p class="text-right">Andrew Brampton</p>
 		<div class="btn-toolbar">
-			{{ with .Site.Params.FeedBurner }}
 			<div class="btn-group pull-right">
-				<a class="btn btn-sm btn-soundcloud" href='https://feeds.feedburner.com/{{ . }}' aria-label="RSS feed"><svg class="icon icon-rss"><use xlink:href="/images/icons.svg#icon-rss"></use></svg> Subscribe via RSS</a>
+				<a class="btn btn-sm btn-soundcloud" href="/index.xml" aria-label="RSS feed"><svg class="icon icon-rss"><use xlink:href="/images/icons.svg#icon-rss"></use></svg> Subscribe via RSS</a>
 			</div>
-			{{end}}
-			{{ with .Site.Params.twitter }}
-			<div class="btn-group pull-right">
-				<a class="btn btn-sm btn-twitter" href="https://twitter.com/{{ . }}"><svg class="icon icon-twitter" style="float: left"><use xlink:href="/images/icons.svg#icon-twitter"></use></svg> Follow @TheBramp</a>
-			</div>
-			{{end}}
 		</div>
 	</div>
 
