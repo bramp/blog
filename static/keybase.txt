@@ -4,56 +4,66 @@ https://keybase.io/bramp
 
 I hereby claim:
 
-  * I am an admin of http://bramp.net
+  * I am an admin of https://bramp.net
   * I am bramp (https://keybase.io/bramp) on keybase.
   * I have a public key with fingerprint 77EF 1852 F8E2 E39C 4973  FCDB 67F1 D791 30CA 7809
 
-To claim this, I am signing this object:
+To do so, I am signing this object:
 
 {
-    "body": {
-        "key": {
-            "fingerprint": "77ef1852f8e2e39c4973fcdb67f1d79130ca7809",
-            "host": "keybase.io",
-            "key_id": "67f1d79130ca7809",
-            "uid": "9ca934944fa01fbb1aa17c5cb9f2f800",
-            "username": "bramp"
-        },
-        "service": {
-            "hostname": "bramp.net",
-            "protocol": "http:"
-        },
-        "type": "web_service_binding",
-        "version": 1
+  "body": {
+    "key": {
+      "eldest_kid": "010174ebb7503b91803e1ef8c3fdf624987fd4e91b51d1962ddf98656d43a25aea8d0a",
+      "fingerprint": "77ef1852f8e2e39c4973fcdb67f1d79130ca7809",
+      "host": "keybase.io",
+      "key_id": "67f1d79130ca7809",
+      "kid": "010174ebb7503b91803e1ef8c3fdf624987fd4e91b51d1962ddf98656d43a25aea8d0a",
+      "uid": "9ca934944fa01fbb1aa17c5cb9f2f800",
+      "username": "bramp"
     },
-    "ctime": 1398262547,
-    "expire_in": 157680000,
-    "prev": "69471b1ac0af7d8add10bf0928b5e133bcb1453704447e254cb171b4a71bba70",
-    "seqno": 2,
-    "tag": "signature"
+    "service": {
+      "hostname": "bramp.net",
+      "protocol": "https:"
+    },
+    "type": "web_service_binding",
+    "version": 1
+  },
+  "ctime": 1797851221,
+  "expire_in": 157680000,
+  "prev": "b0bec14b2f1aa44a33ac4161a386ce473f606f9282aadc10c7f5a79b853d77c1",
+  "seqno": 19,
+  "tag": "signature"
 }
 
-with the aforementioned key, yielding the PGP signature:
+which yields the signature:
 
 -----BEGIN PGP MESSAGE-----
-Version: Keybase OpenPGP v0.1.11
+Version: Keybase OpenPGP v2.1.17
 Comment: https://keybase.io/crypto
 
-yMHcAnicbVFbSBRRGN51K3MlL/RSEBnHCMNN5rZ7drZeupiR1oNaoQnbmZkzu7Ob
-M+vs7LomXggMpEJkKUsxUCuC0h7qochcSzFsyaSI6C2yshJDMQ2C0DNS0EMv5/B/
-/3f5f/7RDTaL3Xr0YJcrv69s0pocnolYyk4kN9YDQZPqgKceBPHqJyuqD+shXVEN
-4AEQYpl2OxnZjRnM8iLHQ1YWJcEFZVqCPM1SIoJuigcO4NfCpoLYCCiMCxSNYKTw
-KhJB/8OPrDZ4EfEsx3OcjChaFgQaIRqKTlHgZRJKUSYxjHUVVWPCFnRUHQINDkCg
-qCISqH419992gYoNogrpmqGJ2mkC+w0j5DFVRl3IpNViwfvHwCsoqkQ2JoIo1sOK
-pgIPTZiioZiONMu7GRfj5KAD4FhI0bFXMRlO6CKzUZQZg6PmfjwHaTK8SCEZSm4k
-STQlyBTPuAUnpllWEAWac7KQ4jgOYmJIaiLgEHkEBM01w7hG1YCHIWMiH7EMKz4V
-GREdg4anw1VrLFa7Zd3aFPNmFnta1t9LzhanLuttxX17Xv58FMu1jQ8Wrvc+G68M
-PEav2gc2y4sFn6aOfawdeVPYUjLEV405ytOHarZu67FZdm/KPXA/lhGbbkvPaewe
-ifsm9lZ8j+ZzzndNmdbEnf3xXf7exHRkXpso6smJ3+p+nbj+7QU/GhQDtve2lPau
-2LW8ymx5bGp5DnQ0XpktzS4K9iY9+8rRkt16ciYzwBYeWox1cLEbc/dKP3Sebbk6
-Enj+MH7qd97FkshC5ML2BwMNjomlpZ03g4kc5m7ntN1+Ofvw7WCra/6tu7/iV2pz
-bxFqH/7RnyEP9h0pls5VndG+Jo8vTIKmtB2tX54Mfh5ybMm61Nx13o9XANKOD+Q=
-=Ehyd
+yMM9AnicrVJtUBVVGL4UmFApTCGGVM46KRZX9uz3XrGUgYEs6mpDMYFczp49Cwvc
+D+5eEESc4YeUMQho3SksEhOdHLHJEYcKHFE+GhhCGsAUgzAMvWCGRDBK0i5TM/3o
+Z7/OnPc8z/M+z3vetscfNgX5ZU5dria7CgP9ulsP5Jty1i9NLiYkp1xEWIqJHLx4
+4FwZax5bjioTFoIEJOAZLEk8S9KSCASSxgArAqIVWeEoRhR4RWawCCQWyEDkKFlW
+RIFjOZmhIcVCDAWZhEQUoaiOTOx2uVWHR5fleawAgaUUAVOYFhEj8rSCZInjFSDz
+IqBJBHmBFHVillMzGLo5CWp4g+rUa/rFtmjvP/D/s+/8RTkRQZFmRIZRIAkUSQIQ
+Ah6xSBIVPQNJGkANux3QjnW05IZ2F1ESReilAhVhY6pGjH8/b3Bgj85yuZ0eJ3Lm
+6uUsj8elWQyap8hl4HZiyfa3gk1SHbI+QZ1RgN2a6nQQFqAjkUc1JAEv8gILKApE
+EbjQpbqxTTUQLM/p5kjS6IMLjNakhBFgJErREzAMpGmIGMABSAscwoz+CRzJKSIl
+UBDKCJCIV1jIi5LA0jLPI0AYmfIcTl1b1H3CTF1TUzMd0JPvxkTJhdY0f5NfkGlJ
+wEPGapmCAoP/WbjO2eULcZ1LLXGB/av2hfcHt4fciV33w+/13/ftv1GZGGGvSH0h
++f2i7uyD4RFoJ95ScajJ1LFgGsMpVRc3BfvSKxp6Cr+rSto7fqqaGDnWsC2ssXIH
++2fixJv7Yi8NPH962tx8r+fI4HzBUfOrXL3qS/YPvJ2QUKru6lwRXWPTorq+Hlg4
+M22O9K0xp3vvV+9eV3QtJa0otH1wnCq/HZ+6ZzWYzfY2R5aNfFg2ndUbMPmJz/XV
+rqHp078eK41IbNkzP//A290Ul3a1M8Ua2zfWm1rXmPoYPVs/9TYaja3ZXhi13J7Q
+5cu9jF/5seSjM1SvdWhNgFb20+E3fI8GV9szV9e8U2WK/CZI2jzwVnt+86nXw3rO
+r322b9PQH+szooNpt/3dOSHVv+O5A9aTZj4pZCRk5vO8vCDHMBvTf/fJppsd5Ydi
+p0IGbxDPjL94MzFn6KXAj2uH0w9ef0oD8SQOzRmbuDgwxwesHN0KT8xa+vc2u7gT
+xz21WV9YM5Jqs6w9lshf0ufPJtdFTL32bXHKudDdyz7rnaGevrp97aXKnzeWt7Wd
+a9my9VNLzGTSrVubRy/E9Ny9fu9LGo1tOTmAZs53myt/qz96BT0Yn3vvgyMrtD7Z
+ryb+eLk1oKN2su6RK8vCohl0dlv4/VWJrdeyh70xIaUvNx6eaHii1rskd0daxsb0
+8cGWOxWd3oLQlX8BIBHIPQ==
+=KYhe
 -----END PGP MESSAGE-----
 
 And finally, I am proving ownership of this host by posting or
