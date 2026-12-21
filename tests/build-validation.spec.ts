@@ -74,14 +74,37 @@ test.describe("Static Site Build Validation", () => {
   });
 
   test("Go Redirects should contain meta tags", async ({ page }) => {
-    // Fetch the HTML directly to avoid redirects/JS execution
-    const response = await page.request.get("/antlr4/");
-    expect(response.ok()).toBeTruthy();
+    for (const pkg of ["antlr4", "goredirects", "hilbert"]) {
+      // Fetch the HTML directly to avoid redirects/JS execution
+      const response = await page.request.get(`/${pkg}/`);
+      expect(response.ok()).toBeTruthy();
 
-    const html = await response.text();
-    // Use regex to be flexible about quotes and attribute order
-    expect(html).toMatch(/name=["']?go-import["']?/);
-    expect(html).toMatch(/content=["']?bramp.net\/antlr4 git/);
+      const html = await response.text();
+      // Use regex to be flexible about quotes and attribute order
+      expect(html).toMatch(/name=["']?go-import["']?/);
+      expect(html).toMatch(new RegExp(`content=["']?bramp\\.net/${pkg} git`));
+    }
+  });
+
+  test("404 page should render with site chrome", async ({ page }) => {
+    await page.goto("/404.html");
+    await expect(page.locator("h1")).toContainText("404 Page Not Found");
+    await expect(page.locator("nav.navbar")).toBeVisible();
+    await expect(page.locator("footer")).toBeVisible();
+  });
+
+  test("Primary navigation pages should load cleanly", async ({ page }) => {
+    for (const path of [
+      "/about-me/",
+      "/android-app/",
+      "/opensource/",
+      "/publication/",
+      "/post/",
+    ]) {
+      const response = await page.goto(path);
+      expect(response?.status()).toBe(200);
+      await expect(page.locator("h1")).toBeVisible();
+    }
   });
 
   // Track failed requests for LOCAL assets only

@@ -44,6 +44,7 @@ test.describe("Visual Integrity", () => {
 
     const toggle = page.locator(".navbar-toggle");
     const collapse = page.locator(".navbar-collapse");
+    const aboutLink = collapse.getByRole("link", { name: "About Me" });
 
     await expect(toggle).toBeVisible();
     await expect(collapse).not.toBeVisible();
@@ -51,10 +52,21 @@ test.describe("Visual Integrity", () => {
 
     await toggle.click();
     await expect(collapse).toBeVisible();
+    await expect(aboutLink).toBeVisible();
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
 
     await toggle.click();
     await expect(collapse).not.toBeVisible();
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  });
+
+  test("Top-level navbar links should navigate correctly", async ({ page }) => {
+    await page.goto("/");
+    await page
+      .locator(".navbar-collapse")
+      .getByRole("link", { name: "About Me" })
+      .click();
+    await expect(page).toHaveURL(/\/about-me\/$/);
+    await expect(page.locator("h1")).toBeVisible();
   });
 });

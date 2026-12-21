@@ -41,6 +41,9 @@ test.describe("Table Integrity", () => {
     await expect(table).toBeVisible();
     await expect(table).toHaveAttribute("data-sortable-initialized", "true");
 
+    const rowCount = await table.locator("tbody tr").count();
+    expect(rowCount).toBeGreaterThan(5);
+
     const firstRowBefore = await table
       .locator("tbody tr")
       .first()
@@ -56,5 +59,15 @@ test.describe("Table Integrity", () => {
 
     expect(firstRowAsc).not.toBe(firstRowDesc);
     expect(firstRowBefore).not.toBeNull();
+
+    const waterHeader = table.locator("thead th", { hasText: "Water Usage" });
+    await waterHeader.click();
+    await expect(waterHeader).toHaveAttribute("data-sorted", "true");
+
+    const waterRowAsc = await table.locator("tbody tr").first().textContent();
+    await waterHeader.click();
+    const waterRowDesc = await table.locator("tbody tr").first().textContent();
+
+    expect(waterRowAsc).not.toBe(waterRowDesc);
   });
 });
