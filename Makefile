@@ -1,57 +1,81 @@
-.PHONY: all clean deploy minified validate test-ci upgrade help server watch goredirects chromacss
+.PHONY: all install build format format-check analyze test test-ci fix upgrade check-upgrade clean watch server chromacss goredirects check-live-urls help
 
 HUGO := ./hugo.sh
-NODE_MODULES := node_modules/.bin
-HTML_MINIFIER := $(NODE_MODULES)/html-minifier -c html-minifier.conf
-GOREDIRECTS := goredirects
+GOREDIRECTS := $(shell command -v goredirects 2>/dev/null)
 EXTERNAL_REPOS_DIR := external
+REPOS_FILE := $(EXTERNAL_REPOS_DIR)/repos.txt
 
 # All input files
-FILES=$(shell find content themes -type f)
+FILES := $(shell find content themes -type f)
 
-all: public minified
+all: format-check analyze test
 
-test:
-	./test_urls.sh
+install:
+	npm ci
+
+build: public goredirects
+
+format:
+	npm run format
+
+format-check:
+	npm run format:check
+
+analyze:
+	npm run lint
+	npm run typecheck
+
+test: build
 	npm test
 
-validate:
-	npm test
+test-ci: format-check analyze test
 
-test-ci: all test
+fix:
+	npx eslint --fix .
+	npx prettier --write .
 
 upgrade:
-	npm upgrade
+	npm update
+
+check-upgrade:
+	npm outdated || true
+
+check-live-urls:
+	./test_urls.sh
 
 help:
 	@echo "Builds bramp.net's blog"
 	@echo ""
 	@echo "Usage: make <command>"
-	@echo "  all     Builds the blog and minifies it"
-	@echo "  clean   Cleans all build files"
-	@echo "  server  Runs a webserver on port 1313 to test the final minified result"
-	@echo "  watch   Runs hugo in watch mode, waiting for changes"
+	@echo "  all            Runs format-check, analyze, build, and test"
+	@echo "  install        Installs locked npm dependencies (npm ci)"
+	@echo "  build          Builds the minified site with Hugo and generates goredirects"
+	@echo "  format         Formats files with Prettier"
+	@echo "  format-check   Checks formatting with Prettier without modifying files"
+	@echo "  analyze        Runs ESLint and TypeScript typechecking"
+	@echo "  test           Builds the site and runs Playwright tests"
+	@echo "  test-ci        Runs the full non-interactive CI verification suite"
+	@echo "  fix            Auto-fixes ESLint and Prettier issues"
+	@echo "  upgrade        Updates npm dependencies"
+	@echo "  check-upgrade  Lists outdated npm dependencies"
+	@echo "  check-live-urls Checks live CDN redirects via ./test_urls.sh"
+	@echo "  clean          Cleans all build files"
+	@echo "  server         Runs a webserver on port 1313 to test the built site"
+	@echo "  watch          Runs Hugo in watch mode, waiting for changes"
 	@echo ""
 	@echo "New article:"
-	@echo "  hugo new post/$(shell date +%Y-%m-%d)-the-title.md"
+	@echo "  ./hugo.sh new post/$(shell date +%Y-%m-%d)-the-title.md"
 	@echo "  $$EDITOR content/post/$(shell date +%Y-%m-%d)-the-title.md"
 	@echo "  make watch"
-	@echo "  open "
 
 clean:
 	-rm -rf public
-	-rm themes/bramp/assets/css/chroma-monokai.css themes/bramp/assets/css/chroma-friendly.css
-	-rm .minified
+	-rm -f themes/bramp/assets/css/chroma-monokai.css themes/bramp/assets/css/chroma-friendly.css
 	-rm -rf $(TMPDIR)/hugo_cache
 	@# Remove all directories in EXTERNAL_REPOS_DIR, but keep the dir itself and repos.txt
 	-find $(EXTERNAL_REPOS_DIR) -mindepth 1 -maxdepth 1 -type d -exec rm -rf {} +
 
-deploy:
-	./deploy.sh
-
-minified: .minified
-
-server: public minified
+server: build
 	cd public && python3 -m http.server 1313
 
 watch: chromacss
@@ -59,35 +83,30 @@ watch: chromacss
 
 # Below are file based targets
 public: $(FILES) config.yaml chromacss
-	$(HUGO)
-
-	# Ensure the public folder has it's mtime updated.
+	$(HUGO) --minify
 	touch $@
 
-REPOS_FILE := $(EXTERNAL_REPOS_DIR)/repos.txt
-
 goredirects: public $(EXTERNAL_REPOS_DIR)
+ifndef GOREDIRECTS
+	@echo "goredirects is not available. Install with: go install bramp.net/goredirects@latest"
+	@echo "Skipping goredirects"
+else
 	@# For each repo in repos.txt, clone it if it doesn't exist
 	@if [ -f $(REPOS_FILE) ]; then \
 		while read -r url dir; do \
 			case "$$url" in \#*) continue ;; esac; \
 			if [ -z "$$url" ]; then continue; fi; \
-			if [ -z "$$dir" ]; then dir=$$(basename $$url .git); fi; \
-			if [ ! -d $(EXTERNAL_REPOS_DIR)/$$dir ]; then \
-				git clone --depth 1 --no-tags --single-branch $$url $(EXTERNAL_REPOS_DIR)/$$dir; \
+			if [ -z "$$dir" ]; then dir=$$(basename "$$url" .git); fi; \
+			if [ ! -d "$(EXTERNAL_REPOS_DIR)/$$dir" ]; then \
+				git clone --depth 1 --no-tags --single-branch "$$url" "$(EXTERNAL_REPOS_DIR)/$$dir"; \
 			fi; \
 		done < $(REPOS_FILE); \
 	fi
 	$(GOREDIRECTS) bramp.net $(EXTERNAL_REPOS_DIR) public
+endif
 
 $(EXTERNAL_REPOS_DIR):
 	mkdir -p $@
-
-
-.minified: public goredirects html-minifier.conf
-	# Find all HTML and in parallel run the minifier
-	$(HTML_MINIFIER) --input-dir public --file-ext html --output-dir public
-	touch $@
 
 chromacss: themes/bramp/assets/css/chroma-monokai.css themes/bramp/assets/css/chroma-friendly.css
 
@@ -96,7 +115,3 @@ themes/bramp/assets/css/chroma-monokai.css:
 
 themes/bramp/assets/css/chroma-friendly.css:
 	$(HUGO) gen chromastyles --style=friendly > $@
-
-public/%.css public/%.js: public
-	@# Empty rule, to force public to be built when js/css is needed.
-
