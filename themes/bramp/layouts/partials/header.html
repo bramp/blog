@@ -22,14 +22,20 @@
 {{ end }}
 
 {{ $title := .Title }}
-{{ $description := $.Scratch.Get "description" }}
+{{ $description := $.Scratch.Get "description" | plainify | replaceRE `\s+` " " | strings.TrimSpace }}
+{{ if not $description }}
+  {{ $description = .Site.Params.Description }}
+{{ end }}
+{{ with $description }}
+  {{ $description = . | truncate 200 }}
+{{ end }}
 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link itemprop="url" rel="canonical" href="{{ .Permalink }}" />
   <title>{{ $title }}</title>
 {{ with $description }}
-  <meta itemprop="description" name="description" content="{{ . | truncate 200 }}">
+  <meta itemprop="description" name="description" content="{{ . }}">
 {{ end }}
   <meta itemprop="creator" name="author" content="{{ .Site.Params.author.name }}">
   <meta name="generator" content="{{ hugo.Generator }}"/>
@@ -74,12 +80,19 @@
   {{ with $.Params.images }}
     <!-- Twitter summary card with large image must be at least 280x150px -->
     <meta name="twitter:card" content="summary_large_image"/>
+    {{ with index . 0 }}
+    <meta name="twitter:image" content="{{ $.Permalink }}{{ . }}"/>
+    {{ end }}
   {{ else }}
     <meta name="twitter:card" content="summary"/>
   {{ end }}
 
   <meta name="twitter:site" content="@{{ . }}" />
   <meta name="twitter:creator" content="@{{ . }}"/>
+  <meta name="twitter:title" content="{{ $title }}"/>
+  {{ with $description }}
+  <meta name="twitter:description" content="{{ . }}"/>
+  {{ end }}
 {{ end }}
 
 <!-- Open Graph. Test here https://developers.facebook.com/tools/debug/ -->
@@ -88,7 +101,7 @@
   {{ with .Site.Params.facebook }}
   <meta property="article:author" content="https://www.facebook.com/{{ . }}" />
   {{ end }}
-  <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05+07:00" }}" />
+  <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}" />
   {{ range .Params.tags }}
     <meta property="article:tag" content="{{ . }}" />
   {{ end }}
@@ -98,7 +111,9 @@
   <meta property="og:url" content="{{ .Permalink }}" />
   <meta property="og:site_name" content="{{ .Site.Title }}" />
   <meta property="og:title" content="{{ $title }}" />
-  <meta property="og:description" content="{{ $description | truncate 200 }}" />
+{{ with $description }}
+  <meta property="og:description" content="{{ . }}" />
+{{ end }}
 {{ if not .Date.IsZero }}
   <meta property="og:updated_time" content="{{ .Date.Format "2006-01-02T15:04:05-07:00" | safeHTML }}"/>
 {{ end }}
